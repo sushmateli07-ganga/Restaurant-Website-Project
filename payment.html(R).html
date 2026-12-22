@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback & Payment — The Ivory Courtyard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+   
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-alabaster: #F8F7F4;
+      --border-soft: #E5E2DC;
+      --text-dark: #1F2421;
+      --text-muted: #666B66;
+      --accent-gold: #8C7A5B;
+      --accent-gold-hover: #736348;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(31, 36, 33, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-alabaster);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-dark);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+    /* Two-Column Checkout & Feedback Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      background: var(--bg-white);
+      color: var(--text-dark);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background: var(--accent-gold);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-gold-hover); }
+
+    #payStatus {
+      color: var(--accent-gold);
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    #reviewsList {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">The Ivory Courtyard</a>
+    <nav class="nav-links">
+      <a href="index.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html">Login</a>
+      <a href="chef.html">Message Chef</a>
+      <a href="hygiene.html">Hygiene & Dress</a>
+      <a href="payment.html" class="active">Feedback & Payment</a>
+      <a href="offers.html">Special Offers</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1>Payment & Guest Feedback</h1>
+      <p>Complete your dining payment securely and share your experience with us.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Payment Card -->
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Checkout & Payment</h3>
+        <form onsubmit="completePayment(event)">
+          <label for="orderTotal">Order Amount (₹)</label>
+          <input type="number" id="orderTotal" value="800" required>
+
+          <label for="promo">Promo Code (try WELCOME15)</label>
+          <input type="text" id="promo" placeholder="Enter offer code">
+
+          <label for="method">Payment Method</label>
+          <select id="method">
+            <option>UPI (GPay / PhonePe / Paytm)</option>
+            <option>Credit / Debit Card</option>
+            <option>Cash on Table</option>
+          </select>
+
+          <button type="submit" class="btn" style="width:100%;">Confirm Payment</button>
+        </form>
+        <p id="payStatus" style="color:var(--accent-gold); margin-top:12px; font-weight:500;"></p>
+      </div>
+
+      <!-- Feedback Card -->
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Leave Your Feedback</h3>
+        <form onsubmit="submitFeedback(event)">
+          <label for="guestName">Your Name</label>
+          <input type="text" id="guestName" placeholder="Your name" required>
+
+          <label for="rating">Rating</label>
+          <select id="rating">
+            <option>★★★★★ (5/5 — Excellent)</option>
+            <option>★★★★☆ (4/5 — Very Good)</option>
+            <option>★★★☆☆ (3/5 — Good)</option>
+          </select>
+
+          <label for="comment">Your Review</label>
+          <textarea id="comment" rows="3" placeholder="Tell us about the food, hygiene, and service..." required></textarea>
+
+          <button type="submit" class="btn" style="width:100%;">Submit Review</button>
+        </form>
+        <div id="reviewsList" style="margin-top:16px; border-top:1px solid var(--border-soft); padding-top:12px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 The Ivory Courtyard Hotel & Fine Dining. All rights reserved.</footer>
+
+  <script>
+    function completePayment(e) {
+      e.preventDefault();
+      const amt = Number(document.getElementById('orderTotal').value);
+      const code = document.getElementById('promo').value.trim().toUpperCase();
+      const finalAmt = code === 'WELCOME15' ? Math.round(amt * 0.85) : amt;
+     document.getElementById('status').textContent = Payment 
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value;
+      const rating = document.getElementById('rating').value;
+      const comment = document.getElementById('comment').value;
+      document.getElementById('reviewsList').innerHTML += `
+        <div style="margin-bottom:10px; font-size:0.9rem;">
+          <strong>${name}</strong> — <span style="color:var(--accent-gold);">${rating}</span>
+          <p style="color:var(--text-muted);">${comment}</p>
+        </div>`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

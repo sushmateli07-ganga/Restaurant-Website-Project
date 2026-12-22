@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    7th page <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Offers — The Ivory Courtyard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-alabaster: #F8F7F4;
+      --border-soft: #E5E2DC;
+      --text-dark: #1F2421;
+      --text-muted: #666B66;
+      --accent-gold: #8C7A5B;
+      --accent-gold-hover: #736348;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(31, 36, 33, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-alabaster);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-dark);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+    /* Offers Grid & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .offer-tag {
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+    }
+
+    .card h2 { margin: 10px 0; font-size: 2rem; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; }
+
+    .promo-box {
+      background: var(--bg-alabaster);
+      border: 1px dashed var(--accent-gold);
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-gold-hover); }
+
+    /* Footer */
+    footer {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">The Ivory Courtyard</a>
+    <nav class="nav-links">
+      <a href="index.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html">Login</a>
+      <a href="chef.html">Message Chef</a>
+      <a href="hygiene.html">Hygiene & Dress</a>
+      <a href="payment.html">Feedback & Payment</a>
+      <a href="offers.html" class="active">Special Offers</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1>Special Offers & Combos</h1>
+      <p>Use these exclusive promo codes on the Feedback & Payment page to save on your next meal.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="text-align:center;">
+        <p style="color:var(--accent-gold); font-weight:600; letter-spacing:1px; font-size:0.85rem;">FIRST ORDER</p>
+        <h2 style="margin:10px 0;">15% OFF</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:16px;">Valid on all menu items for first-time guests dining in or ordering online.</p>
+        <div style="background:var(--bg-alabaster); border:1px dashed var(--accent-gold); padding:10px; border-radius:6px; font-weight:600; margin-bottom:16px;">Code: WELCOME15</div>
+        <a href="payment.html" class="btn">Use Offer</a>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <p style="color:var(--accent-gold); font-weight:600; letter-spacing:1px; font-size:0.85rem;">FAMILY FEAST</p>
+        <h2 style="margin:10px 0;">20% OFF</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:16px;">Order 4 or more main-course dishes and enjoy complimentary dessert.</p>
+        <div style="background:var(--bg-alabaster); border:1px dashed var(--accent-gold); padding:10px; border-radius:6px; font-weight:600; margin-bottom:16px;">Code: ROYAL20</div>
+        <a href="menu.html" class="btn">Order Now</a>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <p style="color:var(--accent-gold); font-weight:600; letter-spacing:1px; font-size:0.85rem;">WEEKEND SPECIAL</p>
+        <h2 style="margin:10px 0;">Free Drink</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:16px;">Complimentary handcrafted mocktail with every dinner reservation on Saturdays & Sundays.</p>
+        <div style="background:var(--bg-alabaster); border:1px dashed var(--accent-gold); padding:10px; border-radius:6px; font-weight:600; margin-bottom:16px;">Code: WEEKEND</div>
+        <a href="chef.html" class="btn">Message Chef</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 The Ivory Courtyard Hotel & Fine Dining. All rights reserved.</footer>
+</body>
+</html>

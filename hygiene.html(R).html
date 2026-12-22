@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    5th page <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hygiene & Dressing Standards — The Ivory Courtyard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-alabaster: #F8F7F4;
+      --border-soft: #E5E2DC;
+      --text-dark: #1F2421;
+      --text-muted: #666B66;
+      --accent-gold: #8C7A5B;
+      --accent-gold-hover: #736348;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(31, 36, 33, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-alabaster);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-dark);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    .section-header p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+
+    /* Hygiene & Dressing Gallery */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .img-cover {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 { margin-bottom: 6px; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    /* Footer */
+    footer {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 60px;
+    }
+    body{
+      background-color: bisque;
+    }
+    .navbar{
+      background-color: #A78B71;
+      padding: 20px;
+    }
+  
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">The Ivory Courtyard</a>
+    <nav class="nav-links">
+      <a href="index.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html">Login</a>
+      <a href="chef.html">Message Chef</a>
+      <a href="hygiene.html" class="active">Hygiene & Dress</a>
+      <a href="payment.html">Feedback & Payment</a>
+      <a href="offers.html">Special Offers</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1>Cleanliness, Hygiene & Dressing Sense</h1>
+      <p>We uphold strict food-safety protocols, spotless dining rooms, and refined staff presentation every day.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Spotless Kitchen" class="img-cover">
+        <h3>Kitchen Sanitization</h3>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">Stainless-steel surfaces are sanitized every two hours with food-grade disinfectants, and all utensils undergo high-temperature sterilization.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80" alt="Fresh Produce" class="img-cover">
+        <h3>Daily Freshness Checks</h3>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">Produce, dairy, and spices are inspected daily at 6:00 AM. We strictly follow zero-preservative, fresh-prep cooking standards.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Staff Dressing Sense" class="img-cover">
+        <h3>Staff Dressing & Grooming</h3>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">Our servers wear crisp ivory-and-charcoal tailored uniforms, while kitchen staff wear clean aprons, hairnets, and food-safe gloves.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 The Ivory Courtyard Hotel & Fine Dining. All rights reserved.</footer>
+</body>
+</html>

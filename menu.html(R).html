@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-alabaster: #F8F7F4;
+      --border-soft: #E5E2DC;
+      --text-dark: #1F2421;
+      --text-muted: #666B66;
+      --accent-gold: #8C7A5B;
+      --accent-gold-hover: #736348;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(31, 36, 33, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-alabaster);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-dark);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    #langSelect {
+      width: auto;
+      margin: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      background: var(--bg-white);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+    /* Menu Grid & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .img-cover {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-gold-hover); }
+
+    /* Footer */
+    footer {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 60px;
+    }
+  </style>
+  </head>
+<body>
+     <header class="navbar">
+    <a href="index.html" class="brand">The Ivory Courtyard</a>
+    <nav class="nav-links">
+      <a href="index.html">About</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="login.html">Login</a>
+      <a href="chef.html">Message Chef</a>
+      <a href="hygiene.html">Hygiene & Dress</a>
+      <a href="payment.html">Feedback & Payment</a>
+      <a href="offers.html">Special Offers</a>
+    </nav>
+    <select id="langSelect" style="width:auto; margin:0; padding:6px 10px;" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="hi">Hindi (हिन्दी)</option>
+      <option value="kn">Kannada (ಕನ್ನಡ)</option>
+      <option value="es">Spanish (Español)</option>
+      <option value="fr">French (Français)</option>
+    </select>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1>Our Culinary Menu</h1>
+      <p>Switch languages in the top right corner to view dish names in your preferred language.</p>
+    </div>
+
+    <div class="grid-3" id="menuGrid"></div>
+  </main>
+
+  <footer>© 2026 The Ivory Courtyard Hotel & Fine Dining. All rights reserved.</footer>
+
+  <script>
+    const dishes = [
+      {
+        price: "₹420",
+        img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80",
+        names: { en: "Paneer Butter Masala", hi: "पनीर बटर मसाला", kn: "ಪನೀರ್ ಬಟರ್ ಮಸಾಲಾ", es: "Paneer en Salsa de Mantequilla", fr: "Paneer au Beurre" },
+        desc: "Creamy tomato gravy with soft cottage cheese cubes and mild aromatic spices."
+      },
+      {
+        price: "₹380",
+        img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+        names: { en: "Royal Vegetable Biryani", hi: "शाही वेज बिरयानी", kn: "ರಾಯಲ್ ವೆಜ್ ಬಿರಿಯಾನಿ", es: "Biryani Real de Verduras", fr: "Biryani Royal aux Légumes" },
+        desc: "Fragrant basmati rice slow-cooked with saffron, herbs, and caramelized onions."
+      },
+      {
+        price: "₹260",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+        names: { en: "Garden Fresh Grilled Platter", hi: "गार्डन फ्रेश ग्रिल्ड प्लैटर", kn: "ಗಾರ್ಡನ್ ಫ್ರೆಶ್ ಗ್ರಿಲ್ಡ್ ಪ್ಲ್ಯಾಟರ್", es: "Plato a la Parrilla Fresco", fr: "Assiette Grillée Fraîche" },
+        desc: "Seasonal vegetables char-grilled with olive oil, rosemary, and lemon."
+      },
+      {
+        price: "₹320",
+        img: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80",
+        names: { en: "Basil Pesto Pasta", hi: "बेसिल पेस्टो पास्ता", kn: "ಬೇಸಿಲ್ ಪೆಸ್ಟೊ ಪಾಸ್ತಾ", es: "Pasta al Pesto de Albahaca", fr: "Pâtes au Pesto de Basilic" },
+        desc: "Al dente penne tossed in house-made sweet basil, pine nut, and parmesan sauce."
+      },
+      {
+        price:"₹420",
+        img:"data:image/jpeg;base64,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",
+         names: { en: "North Indian", hi: "उत्तर भारतीय", kn: "ಉತ್ತರ ಭಾರತೀಯ", es: "Pasta al Pesto de Albahaca", fr: "Pâtes au Pesto de Basilic" },
+          desc: "Fragrant basmati rice slow-cooked with saffron, herbs, and caramelized onions."
+      },
+      {
+         price:"₹650",
+           img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-JjkqPGCphXVIqOUI5f4NsJl29FCkTegz_0ChPGRlfw&s=10",
+         names: { en: "South Indian Food", hi: "दक्षिण भारतीय भोजन", kn: "ದಕ್ಷಿಣ ಭಾರತೀಯ ಆಹಾರ", es: "Comida del Sur de la India", fr: "Nourriture du Sud de l'Inde" },
+          desc: "Fragrant basmati rice slow-cooked with saffron, herbs, and caramelized onions."
+
+      }
+      
+    ];
+
+    function renderMenu(lang) {
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = dishes.map(d => `
+        <div class="card">
+          <img src="${d.img}" alt="${d.names.en}" class="img-cover">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3>${d.names[lang]}</h3>
+            <strong style="color:var(--accent-gold);">${d.price}</strong>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">${d.desc}</p>
+          <a href="payment.html" class="btn" style="width:100%; text-align:center;">Order Now</a>
+        </div>
+      `).join('');
+    }
+
+    function changeLanguage() {
+      renderMenu(document.getElementById('langSelect').value);
+    }
+
+    renderMenu('en');
+  </script>
+</body>
+</html>

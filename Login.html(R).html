@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-alabaster: #F8F7F4;
+      --border-soft: #E5E2DC;
+      --text-dark: #1F2421;
+      --text-muted: #666B66;
+      --accent-gold: #8C7A5B;
+      --accent-gold-hover: #736348;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(31, 36, 33, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-alabaster);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-dark);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    /* Centered Login Card */
+    .container {
+      max-width: 480px;
+      margin: 70px auto;
+      padding: 0 24px;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      background: var(--bg-white);
+      color: var(--text-dark);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background: var(--accent-gold);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-gold-hover); }
+
+    /* Footer */
+    footer {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+    <header class="navbar">
+    <a href="index.html" class="brand">The Ivory Courtyard</a>
+    <nav class="nav-links">
+      <a href="index.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="login.html" class="active">Login</a>
+      <a href="chef.html">Message Chef</a>
+      <a href="hygiene.html">Hygiene & Dress</a>
+      <a href="payment.html">Feedback & Payment</a>
+      <a href="offers.html">Special Offers</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:480px; margin-top:70px;">
+    <div class="card" style="padding:36px;">
+      <div style="text-align:center; margin-bottom:24px;">
+        <h2>Guest Login</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem;">Sign in to place orders, save favorites, and message the chef.</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="email">Email or Phone Number</label>
+        <input type="text" id="email" placeholder="guest@example.com" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+
+        <button type="submit" class="btn" style="width:100%; margin-top:6px;">Sign In & Continue to Menu</button>
+      </form>
+
+      <p id="loginMsg" style="text-align:center; color:var(--accent-gold); margin-top:16px; font-weight:500;"></p>
+    </div>
+  </main>
+
+  <footer>© 2026 The Ivory Courtyard Hotel & Fine Dining. All rights reserved.</footer>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      document.getElementById('loginMsg').textContent = Welcome, ${name}! 
+      setTimeout(() => { window.location.href = 'menu.html'; }, 1200);
+    }
+  </script>
+</body>
+</html>
